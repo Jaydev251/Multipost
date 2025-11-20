@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Salesforce OAuth Redirect</title>
+</head>
+
+<body>
+<script>
+    // Extract token from URL fragment
+    const hash = window.location.hash.substring(1);
+    const params = new URLSearchParams(hash);
+
+    const token = params.get("access_token");
+    const instanceURL = params.get("instance_url");
+    const expiresIn = params.get("expires_in");
+
+    // Send token to Chrome Extension
+    if (token && instanceURL) {
+        chrome.runtime.sendMessage(
+            "dhohkaclnjgcikfoaacfgijgjgceofih",  // <-- YOUR EXTENSION ID
+            {
+                action: "oauthCallback",
+                token,
+                instanceURL,
+                expiresIn
+            },
+            () => window.close()
+        );
+    } else {
+        document.body.innerHTML = "No token found in redirect.";
+    }
+</script>
+</body>
+</html>
